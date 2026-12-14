@@ -394,18 +394,23 @@ async function renderCapture() {
       const row = document.createElement("div");
       row.className = "caprow";
       const time = new Date(s.startedAt).toLocaleTimeString("zh-CN", { hour12: false });
-      let state;
+      const cell = (text, tag = "span") => {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        row.appendChild(element);
+        return element;
+      };
+      cell(time);
+      cell(s.host + ":" + s.port, "b");
+      cell(s.proto);
+      cell("↑" + size(s.bytesUp) + " ↓" + size(s.bytesDown));
       if (s.error) {
-        state = '<span class="err">' + s.error + "</span>";
+        cell(s.error).className = "err";
       } else if (s.mode === "direct") {
-        state = '<span title="' + (s.note || "") + '">直连</span>';
+        cell("直连").title = s.note || "";
       } else {
-        state = '<span class="' + (s.closed ? "ok" : "") + '">' + (s.closed ? "完成" : "走 Burp") + "</span>";
+        cell(s.closed ? "完成" : "走 Burp").className = s.closed ? "ok" : "";
       }
-      row.innerHTML =
-        "<span>" + time + "</span><b>" + s.host + ":" + s.port + "</b>" +
-        "<span>" + s.proto + "</span>" +
-        "<span>↑" + size(s.bytesUp) + " ↓" + size(s.bytesDown) + "</span>" + state;
       list.appendChild(row);
     });
   } finally {

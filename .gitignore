@@ -10,3 +10,5 @@ app.cjs
 .DS_Store
 Thumbs.db
 __pycache__/
+
+.venv-pcap/

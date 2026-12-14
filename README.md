@@ -135,6 +135,32 @@ set WMPF_PYTHON=C:\Python311\python.exe
 
 > 发布整包不需要这些 —— 它已经内置了 `python/`（Python + frida）。
 
+## 可选工具：离线 PCAP 统计
+
+已有 Python 3.8+（含 venv 和 pip）时，在仓库根目录执行以下命令。
+安装脚本会创建独立的 `.venv-pcap`，安装 dpkt 1.9.8 并运行 Python 测试。
+首次安装需要联网。将示例路径替换为本地文件路径。
+
+Windows：
+
+```bat
+python tools\setup_offline.py
+.venv-pcap\Scripts\python.exe tools\pcap_summary.py "sample.pcap"
+```
+
+Linux / macOS：
+
+```sh
+python3 tools/setup_offline.py
+.venv-pcap/bin/python tools/pcap_summary.py "sample.pcap"
+```
+
+此命令仅汇总经典 PCAP 文件中的报文数量和实际保存的报文字节数，
+不含文件头和记录头。不支持 PCAPNG、实时采集或解密。工具独立于控制台，
+不包含 Windows 发布整包中的 Python 解释器和 Frida。
+
+控制台渲染回归测试可在仓库根目录运行 `node --test tests/console.test.cjs`。
+
 ## 关于 DevTools
 
 Chrome 157 起，所有 Chromium 系浏览器都禁止从外部进程打开 `devtools://` 和 `chrome://inspect`（命令行传入会被降级成新标签页）。

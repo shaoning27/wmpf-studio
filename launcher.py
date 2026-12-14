@@ -1,3 +1,4 @@
+from collections import deque
 import ctypes
 import os
 import socket
@@ -40,7 +41,7 @@ def port_open(port, timeout=0.25):
 def tail(path, lines=15):
     try:
         with open(path, "r", encoding="utf-8", errors="replace") as f:
-            return "".join(f.readlines()[-lines:]).strip()
+            return "".join(deque(f, maxlen=lines)).strip()
     except Exception:
         return ""
 
